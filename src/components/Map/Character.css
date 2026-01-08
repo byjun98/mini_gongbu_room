@@ -1,0 +1,238 @@
+.character {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    pointer-events: none;
+}
+
+.character.current-user {
+    z-index: 60;
+}
+
+/* Character shadow */
+.character-shadow {
+    position: absolute;
+    bottom: 2px;
+    width: 30px;
+    height: 10px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* Character body */
+.character-body {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(102, 126, 234, 0.3);
+    overflow: hidden;
+}
+
+.current-user .character-body {
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(0, 217, 165, 0.4);
+}
+
+.character-face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.character-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.character-initials {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Character eyes - direction indicator */
+.character-eyes {
+    position: absolute;
+    display: none;
+    gap: 6px;
+}
+
+.character-eye {
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Direction classes */
+.facing-up .character-eyes {
+    top: 8px;
+}
+
+.facing-down .character-eyes {
+    bottom: 8px;
+}
+
+.facing-left .character-eyes {
+    left: 6px;
+    flex-direction: column;
+}
+
+.facing-right .character-eyes {
+    right: 6px;
+    flex-direction: column;
+}
+
+/* Status indicator */
+.character-status {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-dark);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Character name */
+.character-name {
+    position: absolute;
+    bottom: -22px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    border: var(--border-glass);
+    white-space: nowrap;
+}
+
+.character-name span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.you-badge {
+    padding: 1px 5px;
+    background: var(--accent-green);
+    border-radius: 4px;
+    font-size: 9px;
+    color: white;
+}
+
+/* Current user highlight */
+.character-highlight {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-green);
+    pointer-events: none;
+}
+
+/* Focus mode aura */
+.focus-aura {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 172, 254, 0.3) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Movement animation */
+@keyframes characterBob {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) translateY(-3px);
+    }
+}
+
+.character.moving {
+    animation: characterBob 0.3s ease-in-out infinite;
+}
+
+/* Speech bubble (for future chat feature) */
+.speech-bubble {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background: white;
+    color: #333;
+    border-radius: 12px;
+    font-size: 12px;
+    max-width: 150px;
+    word-wrap: break-word;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px 8px 0;
+    border-style: solid;
+    border-color: white transparent transparent;
+}
+
+/* Emoji reaction */
+.character-emoji {
+    position: absolute;
+    top: -30px;
+    font-size: 20px;
+    animation: emojiPop 2s ease-out forwards;
+}
+
+@keyframes emojiPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    20% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    80% {
+        transform: scale(1) translateY(-10px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.8) translateY(-20px);
+        opacity: 0;
+    }
+}
